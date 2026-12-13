@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация — Читательский дневник</title>
+    <style>
+        /* Обнуление отступов для растягивания на весь экран */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: #F2E8E4; color: #2C2523; min-height: 100vh; display: flex; align-items: stretch; }
+
+        /* Главный контейнер занимает 100% ширины и высоты окна */
+        .auth-container { display: flex; width: 100vw; min-height: 100vh; align-items: stretch; }
+
+        /* Левая панель приветствия (Растянута, убраны закругления внешних краев) */
+        .left-panel {
+            flex: 1.4;
+            background-color: #EADCD6;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .logo { font-weight: bold; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; }
+        .logo-icon { background-color: #E1553E; color: white; padding: 6px 10px; border-radius: 8px; font-size: 1.1rem; }
+
+        /* Контейнер цветных полок-книг с точными пропорциями под макет */
+        .shelf-container {
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 24px;
+            margin: auto 0;
+            width: 100%;
+            max-width: 700px;
+            align-self: center;
+        }
+        .shelf-block { flex: 1; border-top-left-radius: 12px; border-top-right-radius: 12px; position: relative; }
+        /* Декоративные полукруги снизу у книг, как на макете */
+        .shelf-block::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 12px;
+            background-color: #EADCD6;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .title-text { font-size: 3rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+        .sub-text { font-size: 1rem; color: #706561; line-height: 1.6; max-width: 520px; margin-top: 20px; }
+
+        /* Правая панель с формами (Занимает фиксированную или пропорциональную часть справа) */
+        .right-panel {
+            flex: 1;
+            background-color: #F2E8E4;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Форма внутри правой панели */
+        .form-box {
+            background-color: white;
+            border-radius: 2rem;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        /* Переключатель вкладок */
+        .tab-switcher { background-color: #F2E8E4; border-radius: 2rem; padding: 4px; display: flex; margin-bottom: 35px; }
+        .tab-btn { flex: 1; background: none; border: none; padding: 14px; font-size: 0.95rem; font-weight: 600; color: #2C2523; cursor: pointer; border-radius: 2rem; opacity: 0.5; transition: all 0.2s; }
+        .tab-btn.active { background-color: #2C2523; color: white; opacity: 1; }
+
+        /* Формы и элементы ввода */
+        .form-pane { display: none; }
+        .form-pane.active { display: block; }
+        .form-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+        .form-desc { font-size: 0.9rem; color: #706561; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .form-label { font-size: 0.85rem; font-weight: 600; color: #2C2523; }
+        .form-control { background-color: #F2E8E4; border: none; border-radius: 0.75rem; padding: 14px 16px; font-size: 0.95rem; color: #2C2523; width: 100%; outline: none; }
+        .form-control::placeholder { color: #2C2523; opacity: 0.25; }
+
+        /* Кнопка отправки */
+        .btn-brand { background-color: #E1553E; color: white; border-radius: 0.75rem; border: none; padding: 16px; font-size: 1rem; font-weight: 600; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; transition: background 0.2s; }
+        .btn-brand:hover { background-color: #C9442F; }
+
+        .alert-error { background-color: #f8d7da; color: #842029; padding: 15px; border-radius: 1rem; font-size: 0.85rem; margin-bottom: 20px; }
+
+        /* Планшетная и мобильная адаптивность */
+        @media (max-width: 992px) {
+            .auth-container { flex-direction: column; }
+            .left-panel { min-height: auto; padding: 40px; }
+            .shelf-container { height: 160px; margin: 30px 0; }
+            .title-text { font-size: 2.25rem; }
+            .right-panel { max-width: 100%; padding: 30px; }
+            .form-box { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <!-- Левая сторона: Декорации и заголовки -->
+        <div class="left-panel">
+            <div class="logo">
+                <span class="logo-icon">📖</span> Читательский дневник
+            </div>
+
+            <!-- Пропорциональные полки книг -->
+            <div class="shelf-container">
+                <div class="shelf-block" style="background-color: #5C6BC0; height: 72%;"></div>
+                <div class="shelf-block" style="background-color: #EF5350; height: 100%;"></div>
+                <div class="shelf-block" style="background-color: #37474F; height: 78%;"></div>
+                <div class="shelf-block" style="background-color: #FFCA28; height: 90%;"></div>
+                <div class="shelf-block" style="background-color: #AB47BC; height: 82%;"></div>
+            </div>
+
+            <div>
+                <h1 class="title-text">Каждая книга —<br>на своей полке</h1>
+                <p class="sub-text">Записывайте прочитанное, ставьте оценки, оставляйте отзывы и смотрите, сколько книг набралось за год.</p>
+            </div>
+        </div>
+
+        <!-- Правая сторона: Белая контентная область для карточки -->
+        <div class="right-panel">
+            <div class="form-box">
+
+                <!-- Ошибки авторизации -->
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert-error">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <!-- Табы "Вход / Регистрация" -->
+                <div class="tab-switcher">
+                    <button type="button" class="tab-btn active" id="login-btn" onclick="switchTab('login')">Вход</button>
+                    <button type="button" class="tab-btn" id="register-btn" onclick="switchTab('register')">Регистрация</button>
+                </div>
+
+                <!-- БЛОК ФОРМЫ ВХОДА -->
+                <div id="loginPane" class="form-pane active">
+                    <h2 class="form-title">Открыть дневник</h2>
+                    <p class="form-desc">Войдите, чтобы продолжить чтение.</p>
+
+                    <form action="{{ url_for('auth') }}" method="POST">
+                        <input type="hidden" name="action" value="login">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" required placeholder="you@mail.ru" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" name="password" required placeholder="Не короче 6 символов" class="form-control">
+                        </div>
+                        <button type="submit" class="btn-brand">Войти <span>→</span></button>
+                    </form>
+                </div>
+
+                <!-- БЛОК ФОРМЫ РЕГИСТРАЦИИ -->
+                <div id="registerPane" class="form-pane">
+                    <h2 class="form-title">Завести дневник</h2>
+                    <p class="form-desc">Пара полей — и можно добавлять книги.</p>
+
+                    <form action="{{ url_for('auth') }}" method="POST">
+                        <input type="hidden" name="action" value="register">
+                        <div class="form-group">
+                            <label class="form-label">Имя пользователя</label>
+                            <input type="text" name="username" required placeholder="Анна" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" required placeholder="you@mail.ru" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" name="password" required placeholder="Не короче 6 символов" class="form-control">
+                        </div>
+                        <button type="submit" class="btn-brand">Зарегистрироваться <span>→</span></button>
+                    </form>
+                </div>
+
+            </div> <!-- Конец белой карточки form-box -->
+        </div> <!-- Конец правой панели right-panel -->
+    </div> <!-- Конец главного контейнера auth-container -->
+
+    <!-- СКРИПТ ПЕРЕКЛЮЧЕНИЯ ВКЛАДОК -->
+    <script>
+        function switchTab(type) {
+            const loginPane = document.getElementById('loginPane');
+            const registerPane = document.getElementById('registerPane');
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+
+            if (type === 'login') {
+                loginPane.classList.add('active');
+                registerPane.classList.remove('active');
+                loginBtn.classList.add('active');
+                registerBtn.classList.remove('active');
+            } else {
+                registerPane.classList.add('active');
+                loginPane.classList.remove('active');
+                registerBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
