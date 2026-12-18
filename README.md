@@ -25,7 +25,6 @@ readers-diary/
 ├── .env.example   # Пример переменных окружения
 ├── .gitignore     # Исключения для Git (в т.ч. .env, instance/, *.db)
 └── requirements.txt # Зависимости проекта
-```[cite: 4, 5]
 ```
 
 ## 🚀 Установка и запуск
