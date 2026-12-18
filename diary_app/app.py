@@ -1,8 +1,19 @@
 import os
+import sys
 from datetime import datetime, date
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from sqlalchemy import text, inspect
-from models import db, User, Book
+try:
+    from diary_app.models import db, User, Book
+except ImportError:
+    from models import db, User, Book
+
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+from config import Config
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -19,9 +30,10 @@ DEFAULT_GENRES = [
 ]
 
 app = Flask(__name__)
-app.secret_key = 'super_secret_key_for_reading_diary'
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(BASE_DIR, 'database.db')}"
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config.from_object(Config)
+
+if not app.config.get('SQLALCHEMY_DATABASE_URI'):
+    app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(BASE_DIR, 'database.db')}"
 
 db.init_app(app)
 

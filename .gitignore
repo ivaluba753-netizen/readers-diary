@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 database.db
 .idea/
+.env
+.env.*
+!.env.example
+.coverage
+htmlcov/
