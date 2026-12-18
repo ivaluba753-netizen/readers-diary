@@ -55,8 +55,19 @@ python -m diary_app.app
 pytest --cov=diary_app --cov-report=term-missing --cov-fail-under=80
 ```
 
-## 🖼 Скриншоты
+## 🖼️ Скриншоты
+
+### Главная страница
 ![Главная страница](docs/index.png)
+
+---
+
+### Форма добавления книги
 ![Форма добавления книги](docs/add-book.png)
-![Статистика чтения](docs/stats.png)
+
+---
+
+### Статистика
+![Статистика](docs/stats.png)
+
 
