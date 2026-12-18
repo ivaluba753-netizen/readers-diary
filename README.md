@@ -18,13 +18,14 @@
 ## 📁 Структура проекта
 ```text
 readers-diary/
-├── diary_app/          # Приложение: роуты, модели, шаблоны и статика
-├── tests/            # Автотесты (conftest.py, test_app.py)
-├── docs/             # Скриншоты интерфейса и отчётов
-├── config.py         # Конфигурация приложения
-├── .env.example      # Пример переменных окружения
-├── .gitignore        # Исключения для Git (в т.ч. .env, instance/, *.db)
-└── requirements.txt  # Зависимости проекта
+├── diary_app/     # Приложение: роуты, модели, шаблоны и статика
+├── tests/         # Автотесты (conftest.py, test_app.py)
+├── docs/          # Скриншоты (index.png, add-book.png, stats.png)
+├── config.py      # Конфигурация приложения
+├── .env.example   # Пример переменных окружения
+├── .gitignore     # Исключения для Git (в т.ч. .env, instance/, *.db)
+└── requirements.txt # Зависимости проекта
+```[cite: 4, 5]
 ```
 
 ## 🚀 Установка и запуск
