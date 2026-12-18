@@ -79,6 +79,7 @@
         .badge-status { font-size: 0.7rem; font-weight: bold; padding: 4px 10px; border-radius: 6px; color: white; }
         .badge-reading { background-color: #0d6efd; }
         .badge-finished { background-color: #198754; }
+        .badge-planned { background-color: #6f42c1; color: #fff; }
         .book-pages { font-size: 0.8rem; color: #706561; font-family: monospace; font-weight: 600; }
         .book-dates { font-size: 0.75rem; color: #706561; margin-bottom: 8px; display: flex; flex-direction: column; gap: 2px; }
         .book-rating { color: #f59e0b; font-size: 0.9rem; margin-bottom: 10px; }
@@ -242,11 +243,14 @@
                                     <div class="book-meta">
                                         {% if book.status == 'finished' %}
                                             <span class="badge-status badge-finished">✅ Прочитал</span>
+                                        {% elif book.status == 'planned' %}
+                                            <span class="badge-status badge-planned">📌 Хочу прочитать</span>
                                         {% else %}
                                             <span class="badge-status badge-reading">⏳ Читаю</span>
                                         {% endif %}
-                                        <span class="book-pages">{{ book.pages }} стр.</span>
+                                            <span class="book-pages">{{ book.pages }} стр.</span>
                                     </div>
+
 
                                     {% if book.start_date or book.finish_date %}
                                         <div class="book-dates">
