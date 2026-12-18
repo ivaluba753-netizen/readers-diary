@@ -56,7 +56,7 @@ pytest --cov=diary_app --cov-report=term-missing --cov-fail-under=80
 ```
 
 ## 🖼 Скриншоты
-Сохрани изображения в `docs/` и раскомментируй строки ниже:
-- `![Главная страница](docs/index.png)`
-- `![Форма добавления книги](docs/add-book.png)`
-- `![Отчёт pytest](docs/pytest-cov.png)`
+![Главная страница](docs/index.png)
+![Форма добавления книги](docs/add-book.png)
+![Статистика чтения](docs/stats.png)
+
